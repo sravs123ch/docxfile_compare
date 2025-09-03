@@ -1,5 +1,5 @@
 
-import { Plus, Minus, BarChart3, Download, Image, Table, FileText as FileIcon, FileDown } from 'lucide-react';
+import { Plus, Minus, BarChart3, Download, Image, Table, FileText as FileIcon, FileDown, Edit3 } from 'lucide-react';
 
 const ComparisonSummary = ({ comparison, onExportJson, onExportHtml, onExportPdf }) => {
   const { summary } = comparison;
@@ -39,7 +39,7 @@ const ComparisonSummary = ({ comparison, onExportJson, onExportHtml, onExportPdf
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-4 gap-4">
         <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
           <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
             <Plus className="h-5 w-5" />
@@ -63,6 +63,14 @@ const ComparisonSummary = ({ comparison, onExportJson, onExportHtml, onExportPdf
           </div>
           <div className="text-2xl font-bold text-blue-800">{summary.changes}</div>
         </div>
+
+        <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+          <div className="flex items-center justify-center gap-2 text-purple-600 mb-2">
+            <Edit3 className="h-5 w-5" />
+            <span className="text-sm font-medium">Modifications</span>
+          </div>
+          <div className="text-2xl font-bold text-purple-800">{summary.modifications || 0}</div>
+        </div>
       </div>
 
       {(summary.additions > 0 || summary.deletions > 0) && (
@@ -73,9 +81,11 @@ const ComparisonSummary = ({ comparison, onExportJson, onExportHtml, onExportPdf
           </div>
           <div className="mt-2 text-sm text-blue-600">
             <p>• Both documents highlight all differences</p>
+            <p>• Comprehensive analysis of text, tables, images, and lists</p>
             <p>• Green: content added in modified document</p>
             <p>• Red: content removed from original document</p>
             <p>• Yellow: content modified between documents</p>
+            <p>• Purple: structural changes (tables, images, lists)</p>
             <p>• Placeholders show missing content with same dimensions</p>
           </div>
         </div>
@@ -83,7 +93,14 @@ const ComparisonSummary = ({ comparison, onExportJson, onExportHtml, onExportPdf
 
       {summary.changes === 0 && (
         <div className="mt-4 p-4 bg-gray-50 rounded-lg text-center">
+          <div className="flex items-center justify-center gap-2 text-gray-600 mb-2">
+            <BarChart3 className="h-5 w-5" />
+            <span className="font-medium">Analysis Complete</span>
+          </div>
           <p className="text-gray-600">No differences found between the documents.</p>
+          <p className="text-sm text-gray-500 mt-1">
+            Comprehensive analysis checked text, tables, images, lists, and structure.
+          </p>
         </div>
       )}
     </div>
